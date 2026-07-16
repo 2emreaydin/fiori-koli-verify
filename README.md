@@ -1,4 +1,4 @@
-## Application Details
+<img width="393" height="844" alt="image" src="https://github.com/user-attachments/assets/d905495d-7e15-4a03-85cd-e6803adc1ba5" />## Application Details
 |               |
 | ------------- |
 |**Generation Date and Time**<br>Thu Jul 16 2026 13:52:00 GMT+0300 (Türkiye Standard Time)|
@@ -32,5 +32,11 @@ An SAP Fiori application.
 #### Pre-requisites:
 
 1. Active NodeJS LTS (Long Term Support) version and associated supported NPM version.  (See https://nodejs.org)
+
+<img width="393" height="844" alt="image" src="https://github.com/user-attachments/assets/dd3c597f-8d86-4038-ab23-b2393bd8a6e3" />
+
+<img width="393" height="844" alt="image" src="https://github.com/user-attachments/assets/eebae947-0db6-41a0-beb2-9b939c6f2ff1" />
+
+
 
 
