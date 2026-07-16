@@ -1,0 +1,73 @@
+<mvc:View controllerName="com.btc.koliverify.controller.verify"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="idVerifyPage" title="{i18n>verifyPageTitle}" showNavButton="true" navButtonPress="onNavBack">
+        <subHeader>
+            <Bar id="idVerifyScanBar">
+                <contentMiddle>
+                    <Input
+                        id="idParcelScanInput"
+                        width="100%"
+                        placeholder="{i18n>scanParcelPlaceholder}"
+                        showClearIcon="true"
+                        submit="onInputParcelSubmit">
+                        <layoutData>
+                            <FlexItemData id="idParcelScanInputFlexItemData" growFactor="1" />
+                        </layoutData>
+                    </Input>
+                </contentMiddle>
+            </Bar>
+        </subHeader>
+        <content>
+            <VBox id="idVerifySummaryVBox" class="sapUiContentPadding">
+                <ObjectHeader id="idScannedCountObjectHeader"
+                    title="{mock>/currentDelivery/deliveryNo}"
+                    number="{mock>/currentDelivery/scannedCount}"
+                    numberUnit="{i18n>verifyOfTotal}"
+                    responsive="true">
+                    <attributes>
+                        <ObjectAttribute id="idCustomerObjectAttribute" text="{mock>/currentDelivery/customer}" />
+                        <ObjectAttribute id="idRouteObjectAttribute" text="{mock>/currentDelivery/route}" />
+                    </attributes>
+                </ObjectHeader>
+
+                <ProgressIndicator id="idVerifyProgressIndicator"
+                    class="sapUiSmallMarginTop"
+                    displayValue="{parts: ['mock>/currentDelivery/scannedCount', 'mock>/currentDelivery/totalParcels'], formatter: '.formatProgressText'}"
+                    percentValue="{parts: ['mock>/currentDelivery/scannedCount', 'mock>/currentDelivery/totalParcels'], formatter: '.formatProgressPercent'}"
+                    state="{= ${mock>/currentDelivery/scannedCount} === ${mock>/currentDelivery/totalParcels} ? 'Success' : 'None' }" />
+
+                <MessageStrip
+                    id="idVerifyMessageStrip"
+                    visible="false"
+                    class="sapUiSmallMarginTop"
+                    showIcon="true" />
+            </VBox>
+
+            <List id="idParcelList"
+                items="{mock>/currentDelivery/parcels}"
+                noDataText="{i18n>verifyNoParcels}">
+                <items>
+                    <StandardListItem id="idParcelListItem"
+                        title="{mock>parcelNo}"
+                        icon="{path: 'mock>status', formatter: '.formatParcelIcon'}"
+                        iconInset="false"
+                        info="{path: 'mock>status', formatter: '.formatStatusText'}"
+                        infoState="{path: 'mock>status', formatter: '.formatStatusState'}" />
+                </items>
+            </List>
+        </content>
+        <footer>
+            <Bar id="idVerifyFooterBar">
+                <contentRight>
+                    <Button id="idCompleteButton"
+                        text="{i18n>verifyCompleteButton}"
+                        type="Emphasized"
+                        enabled="{= ${mock>/currentDelivery/scannedCount} === ${mock>/currentDelivery/totalParcels} }"
+                        press="onCompletePress" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

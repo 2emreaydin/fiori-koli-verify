@@ -1,0 +1,113 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.btc.koliverify",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.6",
+      "toolsId": "53a56f81-1c77-49d3-a142-22aa3ee410a5"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.150.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.btc.koliverify.i18n.i18n"
+        }
+      },
+      "mock": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/mock/deliveries.json"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.btc.koliverify.view",
+        "async": true,
+        "viewPath": "com.btc.koliverify.view"
+      },
+      "routes": [
+        {
+          "name": "RouteScan",
+          "pattern": ":?query:",
+          "target": [
+            "TargetScan"
+          ]
+        },
+        {
+          "name": "RouteVerify",
+          "pattern": "verify/{deliveryNo}",
+          "target": [
+            "TargetVerify"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetScan": {
+          "id": "scan-to-verify",
+          "name": "scan-to-verify"
+        },
+        "TargetVerify": {
+          "id": "verify",
+          "name": "verify"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.btc.koliverify.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

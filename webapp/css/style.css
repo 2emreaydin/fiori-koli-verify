@@ -1,0 +1,7 @@
+/* Hand-terminal: larger scan input for easier reading/typing */
+#idDeliveryScanInput input,
+#idParcelScanInput input {
+    height: 3rem;
+    font-size: 1.25rem;
+    text-align: center;
+}

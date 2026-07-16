@@ -1,0 +1,44 @@
+{
+  "deliveries": [
+    {
+      "deliveryNo": "0080012345",
+      "customer": "Migros Ticaret A.S.",
+      "route": "IST-04",
+      "totalParcels": 5,
+      "parcels": [
+        { "parcelNo": "PKG-0001", "status": "pending" },
+        { "parcelNo": "PKG-0002", "status": "pending" },
+        { "parcelNo": "PKG-0003", "status": "pending" },
+        { "parcelNo": "PKG-0004", "status": "pending" },
+        { "parcelNo": "PKG-0005", "status": "pending" }
+      ]
+    },
+    {
+      "deliveryNo": "0080012346",
+      "customer": "Sok Market",
+      "route": "IST-07",
+      "totalParcels": 3,
+      "parcels": [
+        { "parcelNo": "PKG-1001", "status": "pending" },
+        { "parcelNo": "PKG-1002", "status": "pending" },
+        { "parcelNo": "PKG-1003", "status": "pending" }
+      ]
+    },
+    {
+      "deliveryNo": "0080012347",
+      "customer": "CarrefourSA",
+      "route": "ANK-01",
+      "totalParcels": 8,
+      "parcels": [
+        { "parcelNo": "PKG-2001", "status": "pending" },
+        { "parcelNo": "PKG-2002", "status": "pending" },
+        { "parcelNo": "PKG-2003", "status": "pending" },
+        { "parcelNo": "PKG-2004", "status": "pending" },
+        { "parcelNo": "PKG-2005", "status": "pending" },
+        { "parcelNo": "PKG-2006", "status": "pending" },
+        { "parcelNo": "PKG-2007", "status": "pending" },
+        { "parcelNo": "PKG-2008", "status": "pending" }
+      ]
+    }
+  ]
+}
