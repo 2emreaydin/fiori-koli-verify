@@ -43,18 +43,29 @@
                     visible="false"
                     class="sapUiSmallMarginTop"
                     showIcon="true" />
+
+                <HBox id="idShowPendingOnlyHBox" class="sapUiSmallMarginTop" alignItems="Center" justifyContent="SpaceBetween">
+                    <Label id="idShowPendingOnlyLabel" text="{i18n>verifyShowPendingOnly}" labelFor="idShowPendingOnlySwitch" />
+                    <Switch id="idShowPendingOnlySwitch" change="onSwitchShowPendingOnlyChange" />
+                </HBox>
             </VBox>
 
             <List id="idParcelList"
                 items="{mock>/currentDelivery/parcels}"
                 noDataText="{i18n>verifyNoParcels}">
                 <items>
-                    <StandardListItem id="idParcelListItem"
-                        title="{mock>parcelNo}"
-                        icon="{path: 'mock>status', formatter: '.formatParcelIcon'}"
-                        iconInset="false"
-                        info="{path: 'mock>status', formatter: '.formatStatusText'}"
-                        infoState="{path: 'mock>status', formatter: '.formatStatusState'}" />
+                    <CustomListItem id="idParcelCustomListItem">
+                        <HBox id="idParcelRowHBox" class="sapUiTinyMargin" alignItems="Center" justifyContent="SpaceBetween">
+                            <ObjectStatus id="idParcelNoObjectStatus"
+                                icon="{path: 'mock>status', formatter: '.formatParcelIcon'}"
+                                text="{mock>parcelNo}"
+                                state="{path: 'mock>status', formatter: '.formatStatusState'}"
+                                inverted="true" />
+                            <ObjectStatus id="idStatusTextObjectStatus"
+                                text="{path: 'mock>status', formatter: '.formatStatusText'}"
+                                state="{path: 'mock>status', formatter: '.formatStatusState'}" />
+                        </HBox>
+                    </CustomListItem>
                 </items>
             </List>
         </content>

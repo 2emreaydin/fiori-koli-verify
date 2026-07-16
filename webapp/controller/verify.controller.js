@@ -1,8 +1,10 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
     "sap/ui/model/json/JSONModel",
-    "sap/m/MessageBox"
-], (Controller, JSONModel, MessageBox) => {
+    "sap/m/MessageBox",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator"
+], (Controller, JSONModel, MessageBox, Filter, FilterOperator) => {
     "use strict";
 
     return Controller.extend("com.btc.koliverify.controller.verify", {
@@ -29,6 +31,10 @@ sap.ui.define([
             oWorkingCopy.scannedCount = 0;
 
             oMockModel.setProperty("/currentDelivery", oWorkingCopy);
+
+            const oSwitch = this.byId("idShowPendingOnlySwitch");
+            oSwitch.setState(false);
+            this.byId("idParcelList").getBinding("items").filter([]);
 
             this._focusInput();
         },
@@ -106,6 +112,15 @@ sap.ui.define([
             this.getOwnerComponent().getRouter().navTo("RouteScan");
         },
 
+        onSwitchShowPendingOnlyChange(oEvent) {
+            const bShowPendingOnly = oEvent.getParameter("state");
+            const oBinding = this.byId("idParcelList").getBinding("items");
+            const aFilters = bShowPendingOnly
+                ? [new Filter("status", FilterOperator.NE, "scanned")]
+                : [];
+            oBinding.filter(aFilters);
+        },
+
         formatProgressText(iScanned, iTotal) {
             if (iTotal === undefined) {
                 return "";
@@ -138,7 +153,7 @@ sap.ui.define([
         },
 
         formatParcelIcon(sStatus) {
-            return sStatus === "scanned" ? "sap-icon://package" : "sap-icon://product";
+            return sStatus === "scanned" ? "sap-icon://shipping-status" : "sap-icon://package";
         }
     });
 });
